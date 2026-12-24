@@ -1,8 +1,8 @@
 package com.azera.movs.userservice.application.service;
 
 import com.azera.movs.userservice.application.port.in.UserManagementPort;
-import com.azera.movs.userservice.application.port.out.UserRepository;
 import com.azera.movs.userservice.application.port.out.UserStoragePort;
+import com.azera.movs.userservice.application.service.exception.UserAlreadyExistsException;
 import com.azera.movs.userservice.domain.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,8 +17,10 @@ public class UserService implements UserManagementPort {
     private final UserStoragePort storagePort;
 
     @Override
-    public void register(User user) {
-        storagePort.save();
+    public User register(String discordId) {
+        if(userExists(discordId)) throw new UserAlreadyExistsException("UserService: User already exists");
+        User user = new User(discordId);
+        return storagePort.save(user);
     }
 
     @Override
@@ -26,13 +28,11 @@ public class UserService implements UserManagementPort {
         return null;
     }
 
-    @Override
-    public User findByDiscordId(String id) {
-        return null;
-    }
+
 
     @Override
     public boolean userExists(String id) {
+
         return false;
     }
 

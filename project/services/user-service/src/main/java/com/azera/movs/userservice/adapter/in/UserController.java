@@ -7,7 +7,6 @@ import com.azera.movs.userservice.application.service.exception.UserAlreadyExist
 import com.azera.movs.userservice.domain.User;
 
 import lombok.RequiredArgsConstructor;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,19 +26,8 @@ public class UserController {
 
     @PostMapping("/register")
     ResponseEntity<Void> register(@RequestBody RegisterUserRequest request) {
-        if(userManagementPort.userExists(request.discordId())) {
-            throw new UserAlreadyExistsException(request.discordId());
-        }
-
-        User newUser = new User(
-                request.discordId(),
-                request.userName(),
-                request.globalName(),
-                request.avatar());
-
-        userManagementPort.register(newUser);
-
-        return ResponseEntity.created(URI.create("/users/" + newUser.getId())).build();
+        User user = userManagementPort.register(request.discordId());
+        return ResponseEntity.created(URI.create("/users/" + user.getId())).build();
     }
 
     //getUser
@@ -48,18 +36,10 @@ public class UserController {
         User user = userManagementPort.findById(uuid);
         return ResponseEntity.status(HttpStatus.OK).body(new GetUserResponse(
                 uuid,
-                user.getDiscordId(),
-                user.getUserName(),
-                user.getGlobalName(),
-                user.getAvatar()
+                user.getDiscordId()
         ));
     }
 
-    //getAllUsers
-    @GetMapping("/users/all")
-    ResponseEntity<> getAllUsers() {
-        List<User> allUsers = userManagementPort.getAll();
-    }
 
     //deleteUser
 

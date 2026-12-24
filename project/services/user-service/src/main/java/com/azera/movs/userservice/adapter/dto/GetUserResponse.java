@@ -4,8 +4,5 @@ import java.util.UUID;
 
 public record GetUserResponse(
         UUID id,
-        String discordId,
-        String userName,
-        String globalName,
-        String avatar
+        String discordId
 ) {}
