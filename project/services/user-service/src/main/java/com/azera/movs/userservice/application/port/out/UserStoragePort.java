@@ -7,6 +7,6 @@ import java.util.UUID;
 
 public interface UserStoragePort {
     User save(User user);
-    Optional<User> findById(UUID id);
-    boolean findByDiscordId(String discordId);
+    User findById(UUID id);
+    User findByDiscordId(String discordId);
 }

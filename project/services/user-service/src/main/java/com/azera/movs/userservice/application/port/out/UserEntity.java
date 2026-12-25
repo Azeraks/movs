@@ -1,11 +1,11 @@
 package com.azera.movs.userservice.application.port.out;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Getter
@@ -15,16 +15,25 @@ import java.util.UUID;
 public class UserEntity {
 
     @Id
+    @GeneratedValue
     private UUID userId;
 
+    @Column(nullable = false, unique = true)
     private String discordId;
 
+
+    private String local;
+
+    @CreationTimestamp
+    private Instant createdAt;
 
     //for hibernate, reflection
     protected UserEntity() {}
 
-    public UserEntity(UUID id, String discordId) {
+
+    public UserEntity(UUID id, String discordId, String local) {
         this.userId = id;
         this.discordId = discordId;
+        this.local = local;
     }
 }

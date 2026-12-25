@@ -10,14 +10,17 @@ public class UserMapper {
     public static User toDomain(UserEntity entity) {
         return new User(
                 entity.getUserId(),
-                entity.getDiscordId()
+                entity.getDiscordId(),
+                entity.getLocal(),
+                entity.getCreatedAt()
         );
     }
 
     public static UserEntity toEntity(User user) {
         return new UserEntity(
                 user.getId(),
-                user.getDiscordId()
+                user.getDiscordId(),
+                user.getLocal()
         );
     }
 }

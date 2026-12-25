@@ -1,15 +1,14 @@
 package com.azera.movs.userservice.application.port.in;
 
-
-import com.azera.movs.userservice.adapter.dto.RegisterUserRequest;
 import com.azera.movs.userservice.domain.User;
 
 import java.util.UUID;
 
 public interface UserManagementPort {
 
-    User register(String discordId);
+    User register(String discordId, String local);
     User findById(UUID id);
+    User findByDiscordId(String id);
     boolean userExists(String id);
 
 

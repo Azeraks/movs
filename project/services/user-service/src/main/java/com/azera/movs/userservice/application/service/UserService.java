@@ -17,17 +17,21 @@ public class UserService implements UserManagementPort {
     private final UserStoragePort storagePort;
 
     @Override
-    public User register(String discordId) {
+    public User register(String discordId, String local) {
         if(userExists(discordId)) throw new UserAlreadyExistsException("UserService: User already exists");
-        User user = new User(discordId);
+        User user = new User(discordId, local);
         return storagePort.save(user);
     }
 
     @Override
     public User findById(UUID id) {
-        return null;
+        return storagePort.findById(id);
     }
 
+    @Override
+    public User findByDiscordId(String id) {
+        return storagePort.findByDiscordId(id);
+    }
 
 
     @Override

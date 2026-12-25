@@ -4,11 +4,11 @@ import com.azera.movs.userservice.adapter.out.mapper.UserMapper;
 import com.azera.movs.userservice.application.port.out.UserEntity;
 import com.azera.movs.userservice.application.port.out.UserRepository;
 import com.azera.movs.userservice.application.port.out.UserStoragePort;
+import com.azera.movs.userservice.application.service.exception.UserNotFoundException;
 import com.azera.movs.userservice.domain.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
-import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -23,14 +23,15 @@ public class UserStorageAdapter implements UserStoragePort {
         return UserMapper.toDomain(userRepository.save(entity));
     }
 
-
     @Override
-    public Optional<User> findById(UUID id) {
-        return null;
+    public User findById(UUID id) {
+        UserEntity entity = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id.toString()));
+        return UserMapper.toDomain(entity);
     }
 
     @Override
-    public boolean findByDiscordId(String discordId) {
-        return userRepository.findBy()
+    public User findByDiscordId(String discordId) {
+        UserEntity entity = userRepository.findByDiscordId(discordId).orElseThrow(() -> new UserNotFoundException(discordId));
+        return UserMapper.toDomain(entity);
     }
 }
