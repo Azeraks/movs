@@ -3,8 +3,6 @@ package com.azera.movs.userservice.adapter.in;
 import com.azera.movs.userservice.adapter.dto.GetUserResponse;
 import com.azera.movs.userservice.adapter.dto.RegisterUserRequest;
 import com.azera.movs.userservice.application.port.in.UserManagementPort;
-import com.azera.movs.userservice.application.service.exception.UserAlreadyExistsException;
-import com.azera.movs.userservice.application.service.exception.UserNotFoundException;
 import com.azera.movs.userservice.domain.User;
 
 import lombok.RequiredArgsConstructor;
@@ -13,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
-import java.util.Optional;
 import java.util.UUID;
 
 
@@ -31,17 +28,17 @@ public class UserController {
     }
 
 
-    @GetMapping("/users/{id}")
-    ResponseEntity<GetUserResponse> getUserById(@PathVariable UUID id) {
-        User user = userManagementPort.findById(id);
+    @GetMapping("/{uuid}")
+    ResponseEntity<GetUserResponse> getUserById(@PathVariable UUID uuid) {
+        User user = userManagementPort.findById(uuid);
         return ResponseEntity.status(HttpStatus.OK).body(new GetUserResponse(
-                id,
+                uuid,
                 user.getDiscordId(),
                 user.getCreatedAt()
         ));
     }
 
-    @GetMapping("/users/{id}")
+    @GetMapping("/{id}")
     ResponseEntity<GetUserResponse> getUserByDiscordId(@PathVariable String id) {
         User user = userManagementPort.findByDiscordId(id);
         return ResponseEntity.status(HttpStatus.OK).body(new GetUserResponse(
@@ -52,12 +49,9 @@ public class UserController {
     }
 
 
-
-    //deleteUser
-//    @DeleteMapping("/users/{id}")
-//    ResponseEntity<Void> deleteUser(@PathVariable UUID uuid) {
-//
-//    }
-
-
+    @DeleteMapping("/{uuid}")
+    ResponseEntity<Void> deleteUser(@PathVariable UUID uuid) {
+        userManagementPort.deleteUser(uuid);
+        return ResponseEntity.noContent().build();
+    }
 }

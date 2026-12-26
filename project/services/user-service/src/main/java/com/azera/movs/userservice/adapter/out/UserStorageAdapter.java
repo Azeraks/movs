@@ -25,13 +25,28 @@ public class UserStorageAdapter implements UserStoragePort {
 
     @Override
     public User findById(UUID id) {
-        UserEntity entity = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id.toString()));
+        UserEntity entity = userRepository.findByUserId(id).orElseThrow(() -> new UserNotFoundException("UserStorageAdapter: " + id));
         return UserMapper.toDomain(entity);
     }
 
     @Override
     public User findByDiscordId(String discordId) {
-        UserEntity entity = userRepository.findByDiscordId(discordId).orElseThrow(() -> new UserNotFoundException(discordId));
+        UserEntity entity = userRepository.findByDiscordId(discordId).orElseThrow(() -> new UserNotFoundException("UserStorageAdapter: " + discordId));
         return UserMapper.toDomain(entity);
+    }
+
+    @Override
+    public void deleteById(UUID id) {
+        userRepository.deleteById(id);
+    }
+
+    @Override
+    public boolean userExists(UUID id) {
+        return userRepository.existsById(id);
+    }
+
+    @Override
+    public boolean userExists(String id) {
+        return userRepository.existsByDiscordId(id);
     }
 }

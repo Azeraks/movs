@@ -9,11 +9,8 @@ public interface UserManagementPort {
     User register(String discordId, String local);
     User findById(UUID id);
     User findByDiscordId(String id);
+    void deleteUser(UUID id);
+
+    boolean userExists(UUID id);
     boolean userExists(String id);
-
-
-
-    //deleteUser
-    //getCreatedAt
-    //update(UUID, UpdateUserDetailsRequestDTO)
 }
