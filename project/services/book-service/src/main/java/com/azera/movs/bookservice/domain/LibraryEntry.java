@@ -10,8 +10,8 @@ public class LibraryEntry {
 
     private final UUID bookId;
     private final UUID userId;
-    private Status readingStatus;
-    private int currentPage;
+    private ReadingStatus readingStatus;
+    private Integer currentPage;
     private Instant dateAdded;
     private String note;
 
@@ -29,8 +29,8 @@ public class LibraryEntry {
 
         private UUID bookId;
         private UUID userId;
-        private Status readingStatus;
-        private int currentPage;
+        private ReadingStatus readingStatus;
+        private Integer currentPage;
         private Instant dateAdded;
         private String note;
 
@@ -40,12 +40,12 @@ public class LibraryEntry {
             return this;
         }
 
-        public Builder readingStatus(Status readingStatus) {
+        public Builder readingStatus(ReadingStatus readingStatus) {
             this.readingStatus = readingStatus;
             return this;
         }
 
-        public Builder currentPage(int currentPage) {
+        public Builder currentPage(Integer currentPage) {
             this.currentPage = currentPage;
             return this;
         }
