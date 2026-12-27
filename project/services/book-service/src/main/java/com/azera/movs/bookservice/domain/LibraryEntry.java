@@ -21,9 +21,9 @@ public class LibraryEntry {
         this.userId = builder.userId;
         this.readingStatus = builder.readingStatus;
         this.currentPage = builder.currentPage;
+        this.dateAdded = builder.dateAdded;
         this.note = builder.note;
     }
-
 
     public static class Builder {
 
@@ -31,6 +31,7 @@ public class LibraryEntry {
         private UUID userId;
         private Status readingStatus;
         private int currentPage;
+        private Instant dateAdded;
         private String note;
 
         public Builder bookUserIds(UUID bookId, UUID userId) {
@@ -46,6 +47,11 @@ public class LibraryEntry {
 
         public Builder currentPage(int currentPage) {
             this.currentPage = currentPage;
+            return this;
+        }
+
+        public Builder dateAdded(Instant date) {
+            this.dateAdded = date;
             return this;
         }
 
