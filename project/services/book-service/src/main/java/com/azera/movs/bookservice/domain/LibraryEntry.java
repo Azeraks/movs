@@ -63,6 +63,5 @@ public class LibraryEntry {
         public LibraryEntry build() {
             return new LibraryEntry(this);
         }
-
     }
 }

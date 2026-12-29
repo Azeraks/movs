@@ -3,7 +3,9 @@ package com.azera.movs.bookservice.adapter.out.mapper;
 import com.azera.movs.bookservice.adapter.out.LibraryEntryEntity;
 import com.azera.movs.bookservice.adapter.out.persistence.LibraryEntryId;
 import com.azera.movs.bookservice.domain.LibraryEntry;
+import org.springframework.stereotype.Component;
 
+@Component
 public class LibraryMapper {
 
     public static LibraryEntry toDomain(LibraryEntryEntity entity) {

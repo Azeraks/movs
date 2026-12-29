@@ -1,9 +1,7 @@
 package com.azera.movs.bookservice.service;
 
 import com.azera.movs.bookservice.adapter.command.CreateEntryCommand;
-import com.azera.movs.bookservice.adapter.dto.CreateLibraryEntryRequest;
 import com.azera.movs.bookservice.domain.LibraryEntry;
-import com.azera.movs.bookservice.domain.ReadingStatus;
 import com.azera.movs.bookservice.port.in.BookManagementPort;
 import com.azera.movs.bookservice.port.out.LibraryStoragePort;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +13,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class LibraryService implements BookManagementPort {
+
 
     private final LibraryStoragePort storage;
 
@@ -29,8 +28,9 @@ public class LibraryService implements BookManagementPort {
                 .note(command.note())
                 .build();
 
-        storage.save(entry);
+        return storage.save(entry);
     }
+
 
     @Override
     public LibraryEntry searchEntry(UUID bookId, UUID userId) {
@@ -38,9 +38,7 @@ public class LibraryService implements BookManagementPort {
     }
 
     @Override
-    public void deleteEntry(UUID bookId, UUID userId) {
-
-    }
+    public void deleteEntry(UUID bookId, UUID userId) {}
 
     @Override
     public LibraryEntry updateEntry() {
