@@ -33,18 +33,14 @@ public class LibraryService implements BookManagementPort {
 
 
     @Override
-    public LibraryEntry searchEntry(UUID bookId, UUID userId) {
-        return null;
-    }
-
-
-    @Override
     public void deleteEntry(UUID bookId, UUID userId) {
-        if (!storage.existsById(bookId, userId)) throw new LibraryEntryNotFoundException("Library entry with userId: " +
+        if (!storage.existsById(bookId, userId)) {
+            throw new LibraryEntryNotFoundException("Library entry with userId: " +
                 userId +
                 "and bookId: " +
                 bookId +
                 " does not exist.");
+        }
         storage.deleteEntry(bookId, userId);
     }
 
@@ -55,11 +51,18 @@ public class LibraryService implements BookManagementPort {
 
     @Override
     public LibraryEntry getEntry(UUID bookId, UUID userId) {
-        return null;
+        if(!storage.existsById(bookId, userId)) {
+            throw new LibraryEntryNotFoundException("Library entry with userId: " +
+                    userId +
+                    "and bookId: " +
+                    bookId +
+                    " does not exist.");
+        }
+        return storage.getEntry(bookId, userId);
     }
 
     @Override
-    public List<LibraryEntry> getAllEntries() {
-        return List.of();
+    public List<LibraryEntry> getAllEntries(UUID userId) {
+        return storage.findAll(userId);
     }
 }

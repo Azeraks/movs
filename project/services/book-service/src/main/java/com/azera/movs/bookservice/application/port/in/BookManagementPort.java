@@ -10,11 +10,10 @@ import java.util.UUID;
 public interface BookManagementPort {
 
     LibraryEntry createEntry(CreateEntryCommand command);
-    LibraryEntry searchEntry(UUID bookId, UUID userId);
     void deleteEntry(UUID bookId, UUID userId);
 
     LibraryEntry updateEntry();
 
     LibraryEntry getEntry(UUID bookId, UUID userId);
-    List<LibraryEntry> getAllEntries();
+    List<LibraryEntry> getAllEntries(UUID userId);
 }
