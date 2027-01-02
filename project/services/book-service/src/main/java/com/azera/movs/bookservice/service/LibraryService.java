@@ -27,7 +27,6 @@ public class LibraryService implements BookManagementPort {
                 .currentPage(page)
                 .note(command.note())
                 .build();
-
         return storage.save(entry);
     }
 
