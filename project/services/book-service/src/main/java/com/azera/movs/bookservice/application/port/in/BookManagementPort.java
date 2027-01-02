@@ -1,4 +1,4 @@
-package com.azera.movs.bookservice.port.in;
+package com.azera.movs.bookservice.application.port.in;
 
 import com.azera.movs.bookservice.adapter.command.CreateEntryCommand;
 import com.azera.movs.bookservice.domain.LibraryEntry;

@@ -1,9 +1,10 @@
-package com.azera.movs.bookservice.service;
+package com.azera.movs.bookservice.application.service;
 
 import com.azera.movs.bookservice.adapter.command.CreateEntryCommand;
 import com.azera.movs.bookservice.domain.LibraryEntry;
-import com.azera.movs.bookservice.port.in.BookManagementPort;
-import com.azera.movs.bookservice.port.out.LibraryStoragePort;
+import com.azera.movs.bookservice.application.port.in.BookManagementPort;
+import com.azera.movs.bookservice.application.port.out.LibraryStoragePort;
+import com.azera.movs.bookservice.application.service.exception.LibraryEntryNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -36,8 +37,16 @@ public class LibraryService implements BookManagementPort {
         return null;
     }
 
+
     @Override
-    public void deleteEntry(UUID bookId, UUID userId) {}
+    public void deleteEntry(UUID bookId, UUID userId) {
+        if (!storage.existsById(bookId, userId)) throw new LibraryEntryNotFoundException("Library entry with userId: " +
+                userId +
+                "and bookId: " +
+                bookId +
+                " does not exist.");
+        storage.deleteEntry(bookId, userId);
+    }
 
     @Override
     public LibraryEntry updateEntry() {
